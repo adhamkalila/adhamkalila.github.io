@@ -1,136 +1,586 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adham Kalila — Coming Soon</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Adham Kalila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #1a2340;
-    }
+  :root {
+    --navy: #0051FF;
+    --burgundy: #6C001B;
+    --beige: #F5F0E8;
+    --beige-dark: #EDE7DA;
+    --yellow: #FDDA0D;
+    --text: #111;
+    --text-mid: #444;
+    --text-light: #777;
+    --white: #fff;
+    --shadow: 0 2px 16px rgba(0,0,0,0.09);
+  }
 
-    /* ── Blurred fake site behind ── */
-    .fake-site {
-      position: fixed;
-      inset: 0;
-      filter: blur(8px) brightness(0.65);
-      transform: scale(1.04);
-      display: flex;
-      flex-direction: column;
-      background: #1a2340;
-    }
+  html { scroll-behavior: smooth; }
 
-    .fake-nav {
-      background: #0f1728;
-      padding: 16px 40px;
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-    }
-    .fake-logo  { width: 100px; height: 13px; background: rgba(255,255,255,0.28); border-radius: 4px; }
-    .fake-links { display: flex; gap: 22px; }
-    .fake-link  { height: 9px; background: rgba(255,255,255,0.16); border-radius: 3px; }
+  body {
+    background: var(--beige);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
 
-    .fake-hero {
-      padding: 64px 40px 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .fake-h1  { width: 280px; height: 30px; background: rgba(255,255,255,0.24); border-radius: 4px; }
-    .fake-p   { height: 12px; background: rgba(255,255,255,0.11); border-radius: 3px; }
-    .fake-btn { width: 120px; height: 38px; background: rgba(100,140,255,0.38); border-radius: 7px; margin-top: 10px; }
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--beige-dark);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700; color: var(--text);
+    text-decoration: none; letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--text-mid);
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--navy); }
 
-    .fake-cards {
-      padding: 28px 40px;
-      display: flex;
-      gap: 18px;
-    }
-    .fake-card {
-      flex: 1;
-      height: 100px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.07);
-    }
+  /* ── SECTIONS ── */
+  section { padding: 96px 48px; max-width: 1100px; margin: 0 auto; }
+  section:first-of-type { padding-top: 140px; }
 
-    /* ── Overlay badge ── */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-    }
+  .section-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--burgundy);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--text);
+    line-height: 1.2; margin-bottom: 40px;
+  }
 
-    .badge {
-      background: rgba(12, 17, 36, 0.88);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 20px;
-      padding: 44px 56px;
-      text-align: center;
-      max-width: 380px;
-      width: 90%;
-    }
+  /* ── HERO ── */
+  #hero {
+    display: flex; align-items: center; gap: 72px;
+    padding-top: 140px; padding-bottom: 80px;
+    max-width: 1100px; margin: 0 auto; padding-left: 48px; padding-right: 48px;
+  }
+  .hero-photo {
+    flex-shrink: 0;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--white);
+    box-shadow: var(--shadow);
+    background: #ccc;
+  }
+  .hero-photo-placeholder {
+    flex-shrink: 0;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--beige-dark);
+    border: 4px solid var(--white);
+    box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--text-light); text-align: center;
+    line-height: 1.5; padding: 20px;
+  }
+  .hero-text {}
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 700; color: var(--text);
+    line-height: 1.1; margin-bottom: 10px;
+  }
+  .hero-descriptor {
+    font-size: 17px; font-weight: 500; color: var(--navy);
+    margin-bottom: 20px; line-height: 1.5;
+  }
+  .hero-tagline {
+    font-size: 15px; color: var(--text-mid);
+    max-width: 520px; line-height: 1.75; margin-bottom: 32px;
+  }
+  .hero-links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 600;
+    padding: 9px 18px; border-radius: 8px;
+    text-decoration: none; transition: all 0.15s;
+  }
+  .hero-link-primary { background: var(--navy); color: #fff; }
+  .hero-link-primary:hover { background: #0040CC; transform: translateY(-1px); }
+  .hero-link-secondary { background: var(--white); color: var(--text); border: 1.5px solid #ddd; }
+  .hero-link-secondary:hover { border-color: var(--navy); color: var(--navy); transform: translateY(-1px); }
 
-    .badge .icon  { font-size: 36px; margin-bottom: 18px; }
-    .badge h1     { font-size: 22px; font-weight: 500; color: #fff; margin-bottom: 10px; letter-spacing: 0.01em; }
-    .badge p      { font-size: 14px; color: rgba(255,255,255,0.52); line-height: 1.65; margin-bottom: 24px; }
-    .badge .domain {
-      font-size: 13px;
-      color: rgba(255,255,255,0.3);
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      letter-spacing: 0.05em;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 18px;
-    }
-  </style>
+  /* ── DIVIDER ── */
+  .section-divider {
+    max-width: 1100px; margin: 0 auto;
+    height: 1px; background: var(--beige-dark);
+    margin-left: 48px; margin-right: 48px;
+  }
+
+  /* ── CAREER MAP ── */
+  #map-wrap {
+    background: var(--beige);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .map-tip {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    opacity: 0; pointer-events: none; transform: translateY(4px);
+    position: absolute; z-index: 10;
+    background: #fff; border: 0.5px solid #ccc;
+    border-radius: 10px; padding: 10px 14px; max-width: 240px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+    font-family: 'Inter', sans-serif;
+  }
+  .map-tip.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .map-tip p:first-child { font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+  .map-tip p:last-child { font-size: 11px; color: #555; line-height: 1.55; }
+  .stop-dot { cursor: pointer; }
+
+  /* ── SKILLS NARRATIVE ── */
+  #skills p {
+    font-size: 16px; color: var(--text-mid);
+    line-height: 1.85; max-width: 720px;
+    margin-bottom: 24px;
+  }
+  #skills p:last-child { margin-bottom: 0; }
+
+  /* ── EDUCATION CARDS ── */
+  .edu-cards {
+    display: flex; gap: 22px; align-items: stretch;
+  }
+  .edu-card {
+    flex: 1; border-radius: 12px; overflow: hidden;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+    background: var(--white);
+  }
+  .edu-card-header {
+    background: var(--navy); padding: 20px 22px 16px;
+  }
+  .edu-card-header .inst {
+    font-size: 11px; font-weight: 700; color: #fff;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    opacity: 0.8; margin-bottom: 4px;
+  }
+  .edu-card-header .deg {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; color: #fff; font-weight: 600;
+    line-height: 1.35; margin-bottom: 6px;
+  }
+  .edu-card-header .yrs {
+    font-size: 11px; color: #fff; opacity: 0.65;
+  }
+  .edu-card-body {
+    padding: 18px 22px 22px;
+    display: flex; flex-direction: column; gap: 14px; flex: 1;
+  }
+  .edu-sub-label {
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.09em; color: var(--burgundy); margin-bottom: 5px;
+  }
+  .gpa-badge {
+    display: inline-block;
+    background: var(--beige); border: 1.5px solid var(--navy);
+    color: var(--navy); font-size: 12px; font-weight: 700;
+    border-radius: 20px; padding: 3px 12px;
+  }
+  .award-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .award-list li {
+    font-size: 11.5px; color: #444; line-height: 1.45;
+    padding-left: 14px; position: relative;
+  }
+  .award-list li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--burgundy); font-size: 11px;
+  }
+  .research-text { font-size: 12px; color: #444; line-height: 1.65; }
+  .card-divider { height: 1px; background: #EEE8DE; }
+
+  /* ── CERTIFICATIONS ── */
+  #certs-cv { display: flex; flex-direction: column; gap: 28px; }
+  .cert-row {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--white); border-radius: 10px;
+    padding: 16px 22px; box-shadow: var(--shadow); max-width: 500px;
+  }
+  .cert-accent {
+    width: 4px; height: 44px; background: var(--burgundy);
+    border-radius: 2px; flex-shrink: 0;
+  }
+  .cert-name { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .cert-body { font-size: 12px; color: #555; }
+  .cert-body strong { color: #333; }
+  .cv-row { display: flex; align-items: center; gap: 14px; }
+  .cv-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--navy); color: #fff;
+    font-size: 13px; font-weight: 600;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; transition: all 0.15s;
+  }
+  .cv-btn:hover { background: #0040CC; transform: translateY(-1px); }
+  .cv-meta { font-size: 11.5px; color: #999; }
+
+  /* ── PROJECT CARD ── */
+  .project-card {
+    background: var(--white); border-radius: 14px;
+    overflow: hidden; box-shadow: var(--shadow); max-width: 820px;
+  }
+  .project-img {
+    width: 100%; height: 210px; overflow: hidden;
+    background: var(--beige-dark); position: relative;
+  }
+  .project-img img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 35%;
+    display: block;
+  }
+  .project-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.22) 100%);
+  }
+  .project-body { padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 16px; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; padding: 3px 10px;
+    border-radius: 20px; border: 1.5px solid;
+  }
+  .tag-navy { color: var(--navy); border-color: var(--navy); }
+  .tag-burg { color: var(--burgundy); border-color: var(--burgundy); }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.35;
+  }
+  .project-summary { font-size: 13.5px; color: var(--text-mid); line-height: 1.72; }
+  .finding-box {
+    background: var(--beige); border-left: 4px solid var(--burgundy);
+    border-radius: 0 8px 8px 0; padding: 14px 18px;
+  }
+  .finding-label {
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.09em; color: var(--burgundy); margin-bottom: 6px;
+  }
+  .finding-text { font-size: 13px; color: #333; line-height: 1.68; }
+  .project-meta { font-size: 11.5px; color: #888; line-height: 1.65; }
+  .project-meta strong { color: #555; }
+  .project-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .proj-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; font-weight: 600;
+    padding: 9px 18px; border-radius: 8px;
+    text-decoration: none; transition: all 0.15s;
+  }
+  .proj-btn-primary { background: var(--navy); color: #fff; }
+  .proj-btn-primary:hover { background: #0040CC; transform: translateY(-1px); }
+  .proj-btn-secondary { background: var(--beige); color: #333; border: 1.5px solid #ccc; }
+  .proj-btn-secondary:hover { background: var(--beige-dark); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text); color: #aaa;
+    text-align: center; padding: 36px 48px;
+    font-size: 12px; line-height: 1.8;
+  }
+  footer a { color: #ccc; text-decoration: none; }
+  footer a:hover { color: #fff; }
+</style>
 </head>
 <body>
 
-  <!-- Blurred background that looks like a website -->
-  <div class="fake-site" aria-hidden="true">
-    <div class="fake-nav">
-      <div class="fake-logo"></div>
-      <div class="fake-links">
-        <div class="fake-link" style="width:50px"></div>
-        <div class="fake-link" style="width:38px"></div>
-        <div class="fake-link" style="width:64px"></div>
-        <div class="fake-link" style="width:46px"></div>
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="nav-logo" href="#hero">Adham Kalila</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-photo-placeholder">
+    Replace with<br/>your headshot
+  </div>
+  <div class="hero-text">
+    <div class="hero-name">Adham Kalila</div>
+    <div class="hero-descriptor">Transportation Engineer and Planner.<br/>Product Builder. Academic at heart.</div>
+    <div class="hero-tagline">I use mobility data to understand how people move through cities — and build products that turn those insights into action. From Cairo's informal transit networks to US traffic safety at scale, I work at the intersection of urban planning, data science, and product management.</div>
+    <div class="hero-links">
+      <a class="hero-link hero-link-primary" href="https://linkedin.com/in/adhamkalila" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="hero-link hero-link-secondary" href="mailto:adhamkalila@gmail.com">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+      <a class="hero-link hero-link-secondary" href="https://www.numo.global/resources/all-possible-commutes-accessibility-analysis-micromobility-paper" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Publications
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ ABOUT: CAREER MAP ══ -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Where I've Been</div>
+
+  <div id="map-wrap">
+    <svg width="100%" viewBox="0 0 680 520" role="img" xmlns="http://www.w3.org/2000/svg">
+      <rect width="680" height="520" fill="#F5F0E8"/>
+      <!-- Nile -->
+      <path d="M 202 520 L 198 480 L 194 440 L 190 400 L 187 362 L 184 324 L 181 288 L 178 252 L 176 216 L 174 180 L 172 144 L 170 108 L 168 72 L 166 36 L 165 0 L 181 0 L 182 36 L 184 72 L 186 108 L 188 144 L 190 180 L 192 216 L 194 252 L 196 288 L 199 324 L 202 362 L 205 400 L 209 440 L 213 480 L 217 520 Z" fill="#C5DCF0" opacity="0.62"/>
+      <!-- Corniche el Nil -->
+      <polyline points="220,520 216,480 212,440 208,400 205,362 202,324 199,288 196,252 194,216 192,180 190,144 188,108 186,72 184,36 183,0" fill="none" stroke="#C8B89A" stroke-width="2.0" opacity="0.75" stroke-linejoin="round"/>
+      <!-- 6th of October Bridge -->
+      <polyline points="0,268 60,266 120,264 165,262 200,258 220,256 270,252 330,248 395,240 460,228 530,214 600,198 660,186 680,183" fill="none" stroke="#C8B89A" stroke-width="1.8" opacity="0.68" stroke-linejoin="round"/>
+      <!-- Salah Salem -->
+      <polyline points="290,520 296,480 302,440 308,400 314,360 320,320 325,285 330,252 337,218 346,184 358,150 374,116 394,84 418,52 444,20 465,0" fill="none" stroke="#C8B89A" stroke-width="1.7" opacity="0.65" stroke-linejoin="round"/>
+      <!-- 26th of July -->
+      <polyline points="680,318 610,304 540,290 475,276 415,263 360,252 315,244 272,238 230,228 195,214 158,196 116,174 72,148 30,120 0,100" fill="none" stroke="#C8B89A" stroke-width="1.5" opacity="0.60" stroke-linejoin="round"/>
+      <!-- Parks -->
+      <polygon points="335,298 378,298 378,348 335,348" fill="#B8D4A8" opacity="0.52"/>
+      <polygon points="228,418 285,418 285,462 228,462" fill="#B8D4A8" opacity="0.48"/>
+      <polygon points="88,278 130,278 130,314 88,314" fill="#B8D4A8" opacity="0.48"/>
+      <!-- Transit line -->
+      <polyline points="90,470 90,390 170,310 200,280 270,210 340,210 420,130 490,130 560,60 590,60" fill="none" stroke="#FDDA0D" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+      <polyline points="90,470 90,390 170,310 200,280 270,210 340,210 420,130 490,130 560,60 590,60" fill="none" stroke="#B09000" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square" opacity="0.18"/>
+      <!-- Stop 1: Cairo Origins -->
+      <g class="stop-dot" data-tip="tip1" onclick="handleStop(this)">
+        <circle cx="90" cy="470" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
+        <text x="106" y="466" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif">Cairo</text>
+        <text x="106" y="480" font-size="10" fill="#555" font-family="Inter,sans-serif">Origins</text>
+      </g>
+      <!-- Stop 2: Montreal -->
+      <g class="stop-dot" data-tip="tip2" onclick="handleStop(this)">
+        <circle cx="90" cy="390" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
+        <text x="106" y="386" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif">Montreal</text>
+        <text x="106" y="400" font-size="10" fill="#555" font-family="Inter,sans-serif">McGill Engineering</text>
+      </g>
+      <!-- Stop 3: Cairo TfC -->
+      <g class="stop-dot" data-tip="tip3" onclick="handleStop(this)">
+        <circle cx="200" cy="280" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
+        <text x="216" y="276" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif">Cairo</text>
+        <text x="216" y="290" font-size="10" fill="#555" font-family="Inter,sans-serif">Transport for Cairo</text>
+      </g>
+      <!-- Stop 4: Cambridge -->
+      <g class="stop-dot" data-tip="tip4" onclick="handleStop(this)">
+        <circle cx="340" cy="210" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
+        <text x="340" y="228" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif" text-anchor="middle">Cambridge, MA</text>
+        <text x="340" y="242" font-size="10" fill="#555" font-family="Inter,sans-serif" text-anchor="middle">MIT Research</text>
+      </g>
+      <!-- Stop 5: San Francisco -->
+      <g class="stop-dot" data-tip="tip5" onclick="handleStop(this)">
+        <circle cx="490" cy="130" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
+        <text x="490" y="148" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif" text-anchor="middle">San Francisco</text>
+        <text x="490" y="162" font-size="10" fill="#555" font-family="Inter,sans-serif" text-anchor="middle">StreetLight Data</text>
+      </g>
+      <!-- Stop 6: New York -->
+      <g class="stop-dot" data-tip="tip6" onclick="handleStop(this)">
+        <circle cx="590" cy="60" r="11" fill="#FDDA0D" stroke="#6C001B" stroke-width="3"/>
+        <text x="590" y="78" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif" text-anchor="middle">New York</text>
+        <text x="590" y="92" font-size="10" fill="#555" font-family="Inter,sans-serif" text-anchor="middle">StreetLight / Jacobs</text>
+      </g>
+      <text x="16" y="510" font-size="9" fill="#9A8878" font-family="Inter,sans-serif">Tap a stop to learn more</text>
+    </svg>
+    <!-- Map tooltips -->
+    <div id="tip1" class="map-tip" style="bottom:52px;left:20px"><p>Cairo — Origins</p><p>Born and raised in Cairo — the city that shaped a lifelong fascination with how people move through dense, complex urban environments.</p></div>
+    <div id="tip2" class="map-tip" style="bottom:134px;left:20px"><p>Montreal — McGill Engineering</p><p>Completed a Bachelor of Civil Engineering at McGill with a 3.81 GPA, earning the Dean's Honor List and the Charles H. Ivey Foundation Scholarship.</p></div>
+    <div id="tip3" class="map-tip" style="bottom:228px;left:20px"><p>Cairo — Transport for Cairo</p><p>Co-founded Transport for Cairo, mapping informal transit networks and calculating accessibility for millions of residents using Python, QGIS, and crowd-sourced data.</p></div>
+    <div id="tip4" class="map-tip" style="top:258px;left:20px"><p>Cambridge, MA — MIT Research</p><p>Earned two Master's degrees at MIT in Transportation and Urban Planning, researching travel demand modeling from call records and the effects of new transit infrastructure.</p></div>
+    <div id="tip5" class="map-tip" style="top:148px;left:20px"><p>San Francisco — StreetLight Data</p><p>Joined StreetLight Data as Learning Services Product Manager, designing training programs and driving a 40% increase in monthly active users.</p></div>
+    <div id="tip6" class="map-tip" style="top:30px;right:16px"><p>New York — StreetLight / Jacobs</p><p>Currently Product Manager and Owner at StreetLight Data (Jacobs), leading a traffic safety analytics platform serving 3,000+ counties across the US.</p></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ SKILLS NARRATIVE ══ -->
+<section id="skills">
+  <div class="section-label">What I'm Good At</div>
+  <div class="section-title">Skills &amp; Approach</div>
+  <p>I work at the intersection of cities, data, and products. My foundation is in civil and transportation engineering — trained at McGill and MIT — but my career has taken me from mapping Cairo's informal transit networks on the ground to building products that serve transportation professionals across thousands of public agencies.</p>
+  <p>I'm most at home when a problem is technically complex but needs to be communicated clearly: turning large mobility datasets into decisions, translating user research into product roadmaps, or explaining why a city's accessibility looks completely different depending on how you measure it. Along the way I've built fluency in Python, SQL, GIS, and data visualization — not as ends in themselves, but as tools for understanding how people move and what gets in their way.</p>
+  <p>What drives me is the belief that good urban data, handled well, can make cities meaningfully more equitable and efficient. That's what got me into research, it's what keeps me in product, and it's what I'm still trying to do.</p>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ EDUCATION ══ -->
+<section id="education">
+  <div class="section-label">Education &amp; Experience</div>
+  <div class="section-title">Academic Background</div>
+  <div class="edu-cards">
+
+    <!-- McGill -->
+    <div class="edu-card">
+      <div class="edu-card-header">
+        <div class="inst">McGill University</div>
+        <div class="deg">Bachelor of Engineering<br/>Civil Engineering</div>
+        <div class="yrs">2008 – 2012 · Montréal, Canada</div>
+      </div>
+      <div class="edu-card-body">
+        <div>
+          <div class="edu-sub-label">GPA</div>
+          <span class="gpa-badge">3.81 / 4.00</span>
+        </div>
+        <div class="card-divider"></div>
+        <div>
+          <div class="edu-sub-label">Awards &amp; Distinctions</div>
+          <ul class="award-list">
+            <li>Dean's Honor List, Faculty of Engineering</li>
+            <li>Charles H. Ivey Foundation Scholarship</li>
+            <li>Engineering Award, Faculty of Engineering</li>
+            <li>1st Place, Canadian Geotechnical Society Undergraduate Award</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="fake-hero">
-      <div class="fake-h1"></div>
-      <div class="fake-p" style="width:420px"></div>
-      <div class="fake-p" style="width:300px"></div>
-      <div class="fake-btn"></div>
-    </div>
-    <div class="fake-cards">
-      <div class="fake-card"></div>
-      <div class="fake-card"></div>
-      <div class="fake-card"></div>
-    </div>
-  </div>
 
-  <!-- Under construction badge -->
-  <div class="overlay">
-    <div class="badge">
-      <div class="icon">🚧</div>
-      <h1>Under Construction</h1>
-      <p>Something great is on the way.<br>Check back soon.</p>
-      <div class="domain">adhamkalila.com</div>
+    <!-- MIT Transportation -->
+    <div class="edu-card">
+      <div class="edu-card-header">
+        <div class="inst">Massachusetts Institute of Technology</div>
+        <div class="deg">Master of Science<br/>Transportation</div>
+        <div class="yrs">2016 – 2018 · Cambridge, USA</div>
+      </div>
+      <div class="edu-card-body">
+        <div>
+          <div class="edu-sub-label">GPA</div>
+          <span class="gpa-badge">4.9 / 5.0</span>
+        </div>
+        <div class="card-divider"></div>
+        <div>
+          <div class="edu-sub-label">Research Focus</div>
+          <p class="research-text">Travel demand modeling from call detail records, fuel consumption analysis using big data, and agent-based simulation of policy effects on driver behavior. Published in Transportation Research Record.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIT Urban Planning -->
+    <div class="edu-card">
+      <div class="edu-card-header">
+        <div class="inst">Massachusetts Institute of Technology</div>
+        <div class="deg">Master of Science<br/>Urban Planning</div>
+        <div class="yrs">2018 – 2019 · Cambridge, USA</div>
+      </div>
+      <div class="edu-card-body">
+        <div>
+          <div class="edu-sub-label">GPA</div>
+          <span class="gpa-badge">4.8 / 5.0</span>
+        </div>
+        <div class="card-divider"></div>
+        <div>
+          <div class="edu-sub-label">Research Focus</div>
+          <p class="research-text">Multimodal accessibility analysis, micromobility integration, and informal transit network mapping. Research applied to Cairo's transit system in collaboration with Transport for Cairo.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ CERTIFICATIONS + CV ══ -->
+<section id="certs-cv">
+  <div class="section-label">Certifications</div>
+  <div class="cert-row">
+    <div class="cert-accent"></div>
+    <div>
+      <div class="cert-name">PMC Level II</div>
+      <div class="cert-body"><strong>Pragmatic Institute</strong> · Product Management &amp; Product Marketing</div>
     </div>
   </div>
+  <div class="cv-row">
+    <a class="cv-btn" href="#" onclick="alert('Link your resume PDF here.'); return false;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Resume
+    </a>
+    <span class="cv-meta">PDF · Last updated 2026</span>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="section-title">Selected Work</div>
+  <div class="project-card">
+    <div class="project-img">
+      <img src="REPLACE_WITH_FIGURE_IMAGE_PATH.jpg" alt="Accessibility maps showing additional job access by micromobility at 15, 30, 45 and 60 minute thresholds across Cairo, CDMX, Minneapolis and San Francisco Bay Area" onerror="this.style.display='none'"/>
+      <div class="project-img-overlay"></div>
+    </div>
+    <div class="project-body">
+      <div class="tag-row">
+        <span class="tag tag-navy">Accessibility Analysis</span>
+        <span class="tag tag-navy">Micromobility</span>
+        <span class="tag tag-burg">Published · NUMO 2023</span>
+      </div>
+      <div class="project-title">All Possible Commutes: How Micromobility and Realistic Car Travel Times Impact Accessibility Analysis</div>
+      <div class="project-summary">A city-scale comparative analysis of how micromobility and realistic car travel times reshape our understanding of who can reach jobs — and how transit quality determines whether a bike can compete with a car in Cairo, CDMX, Minneapolis, and San Francisco Bay Area.</div>
+      <div class="card-divider"></div>
+      <div class="finding-box">
+        <div class="finding-label">Key Finding</div>
+        <div class="finding-text">Micromobility is competitive with cars for commutes under 15 minutes — but at 30, 45, and 60-minute thresholds, matching car-level job access requires combining micromobility with robust public transportation. A city's transit quality is the decisive factor.</div>
+      </div>
+      <div class="project-meta"><strong>Authors:</strong> Kalila A., Mahfouz H., Kelleny B., Melegy A.<br/><strong>Publisher:</strong> New Urban Mobility Alliance (NUMO) · 2023</div>
+      <div class="card-divider"></div>
+      <div class="project-links">
+        <a class="proj-btn proj-btn-primary" href="https://www.numo.global/resources/all-possible-commutes-accessibility-analysis-micromobility-paper" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Read the Paper
+        </a>
+        <a class="proj-btn proj-btn-secondary" href="https://github.com/transportforcairo/wri-numo_access-analysis" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          View Code on GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div>Adham Kalila · <a href="mailto:adhamkalila@gmail.com">adhamkalila@gmail.com</a></div>
+  <div style="margin-top:6px;opacity:0.6;">Built with care · adhamkalila.com</div>
+</footer>
+
+<script>
+  var active = null;
+  function handleStop(el) {
+    var id = el.getAttribute('data-tip');
+    if (active === id) {
+      document.getElementById(active).classList.remove('visible');
+      active = null;
+    } else {
+      if (active) document.getElementById(active).classList.remove('visible');
+      active = id;
+      document.getElementById(id).classList.add('visible');
+    }
+  }
+</script>
 
 </body>
 </html>
