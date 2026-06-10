@@ -299,6 +299,67 @@
   }
   footer a { color: #ccc; text-decoration: none; }
   footer a:hover { color: #fff; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+
+    /* 1. Nav — tighten padding, shrink link gaps */
+    nav { padding: 0 20px; }
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 12px; }
+
+    /* 2. Hero — stack vertically, center-align */
+    #hero {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+      padding-top: 100px;
+      padding-bottom: 56px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .hero-photo, .hero-photo-placeholder {
+      width: 160px; height: 160px;
+    }
+    .hero-tagline { max-width: 100%; }
+    .hero-links { justify-content: center; }
+
+    /* 3. Section padding — narrow sides */
+    section {
+      padding: 64px 20px;
+    }
+    section:first-of-type { padding-top: 100px; }
+    .section-divider { margin-left: 20px; margin-right: 20px; }
+
+    /* 4. Education cards — stack vertically */
+    .edu-cards {
+      flex-direction: column;
+    }
+    .edu-card-header { min-height: unset; }
+
+    /* 5. Career map tooltips — pull out of absolute positioning,
+          show as a static panel below the map instead */
+    #map-wrap { overflow: visible; }
+    .map-tip {
+      position: static;
+      display: none;
+      max-width: 100%;
+      margin-top: 12px;
+      transform: none;
+    }
+    .map-tip.visible {
+      display: block;
+      opacity: 1;
+      transform: none;
+    }
+
+    /* 6. Section titles — scale down from 36px */
+    .section-title { font-size: 26px; margin-bottom: 28px; }
+
+    /* 7. Hero name — scale down from 48px */
+    .hero-name { font-size: 34px; }
+  }
 </style>
 </head>
 <body>
@@ -418,8 +479,8 @@
 <section id="skills">
   <div class="section-label">What I'm Good At</div>
   <div class="section-title">Skills &amp; Approach</div>
-  <p>I work at the intersection of cities, data, and products. My foundation is in civil and transportation engineering — trained at McGill and MIT — but my career has taken me from mapping Cairo's informal transit networks on the ground to building products that serve transportation professionals across thousands of public agencies.</p>
-  <p>I'm most at home when a problem is technically complex but needs to be communicated clearly: turning large mobility datasets into decisions, translating user research into product roadmaps, or explaining why a city's accessibility looks completely different depending on how you measure it. Along the way I've built fluency in Python, SQL, GIS, and data visualization — not as ends in themselves, but as tools for understanding how people move and what gets in their way.</p>
+  <p>I work at the intersection of cities, data, and products. My foundation is in civil and transportation engineering, trained at McGill and MIT, but my career has taken me from mapping Cairo's informal transit networks on the ground to building products that serve transportation professionals across thousands of public agencies.</p>
+  <p>I'm most at home when a problem is technically complex but needs to be communicated clearly: turning large mobility datasets into decisions, translating user research into product roadmaps, or explaining why a city's accessibility looks completely different depending on how you measure it. Along the way I've built fluency in Python, SQL, GIS, and data visualization, not as ends in themselves, but as tools for understanding how people move and what gets in their way.</p>
   <p>What drives me is the belief that good urban data, handled well, can make cities meaningfully more equitable and efficient. That's what got me into research, it's what keeps me in product, and it's what I'm still trying to do.</p>
 </section>
 
