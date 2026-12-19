@@ -304,6 +304,49 @@
   .proj-btn-secondary { background: var(--beige); color: #333; border: 1.5px solid #ccc; }
   .proj-btn-secondary:hover { background: var(--beige-dark); transform: translateY(-1px); }
 
+  /* ── SKILLS LIST ── */
+  .skill-groups {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px; margin-top: 40px;
+  }
+  .skill-group {
+    background: var(--white); border-radius: 10px; box-shadow: var(--shadow);
+    padding: 18px 20px 20px; border-top: 3px solid var(--navy);
+  }
+  .skill-group.lang { border-top-color: var(--burgundy); }
+  .skill-group h3 {
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.09em; color: var(--burgundy); margin-bottom: 12px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; }
+  .chips li {
+    font-size: 12px; font-weight: 500; color: var(--navy);
+    background: var(--beige); border-radius: 20px; padding: 4px 11px;
+  }
+  .chips li small { color: #777; font-weight: 400; font-size: 11px; }
+
+  /* ── PUBLICATIONS ── */
+  .project-figure { margin: 0; }
+  .project-figure a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid #EEE8DE; }
+  .project-figure img { width: 100%; height: auto; display: block; transition: transform 0.3s; }
+  .project-figure a:hover img { transform: scale(1.015); }
+  .project-figure figcaption { font-size: 11.5px; color: #777; line-height: 1.6; margin-top: 8px; }
+  .pub-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px; margin-top: 22px; max-width: 820px;
+  }
+  .pub-card {
+    background: var(--white); border-radius: 12px; box-shadow: var(--shadow);
+    padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px;
+    border-left: 4px solid var(--navy);
+  }
+  .pub-card .project-title { font-size: 16.5px; }
+  .pub-card .project-summary { font-size: 13px; flex: 1; }
+  .pub-year {
+    font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700;
+    color: var(--burgundy);
+  }
+
   /* ── FOOTER ── */
   footer {
     background: var(--text); color: #aaa;
@@ -383,7 +426,7 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#education">Education</a></li>
-    <li><a href="#projects">Projects</a></li>
+    <li><a href="#projects">Work</a></li>
   </ul>
 </nav>
 
@@ -495,6 +538,61 @@
   <p>I work at the intersection of cities, data, and products. My foundation is in civil and transportation engineering, trained at McGill and MIT, but my career has taken me from mapping Cairo's informal transit networks on the ground to building products that serve transportation professionals across thousands of public agencies.</p>
   <p>I'm most at home when a problem is technically complex but needs to be communicated clearly: turning large mobility datasets into decisions, translating user research into product roadmaps, or explaining why a city's accessibility looks completely different depending on how you measure it. Along the way I've built fluency in Python, SQL, GIS, and data visualization, not as ends in themselves, but as tools for understanding how people move and what gets in their way.</p>
   <p>What drives me is the belief that good urban data, handled well, can make cities meaningfully more equitable and efficient. That's what got me into research, it's what keeps me in product, and it's what I'm still trying to do.</p>
+
+  <div class="skill-groups">
+    <div class="skill-group">
+      <h3>Product</h3>
+      <ul class="chips">
+        <li>Product strategy &amp; roadmaps</li>
+        <li>PRDs &amp; user stories</li>
+        <li>Customer &amp; market research</li>
+        <li>API-first platforms</li>
+        <li>Onboarding &amp; training</li>
+        <li>Atlassian (Jira, Confluence)</li>
+        <li>PMC Level II</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Data &amp; Analysis</h3>
+      <ul class="chips">
+        <li>Python</li>
+        <li>SQL</li>
+        <li>R</li>
+        <li>MATLAB</li>
+        <li>Excel</li>
+        <li>Travel demand modeling</li>
+        <li>Agent-based simulation</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>GIS &amp; Mobility Data</h3>
+      <ul class="chips">
+        <li>QGIS</li>
+        <li>ArcGIS</li>
+        <li>StreetLight InSight&reg;</li>
+        <li>Accessibility analysis</li>
+        <li>GTFS &amp; transit data</li>
+        <li>AutoCAD</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Design &amp; Web</h3>
+      <ul class="chips">
+        <li>Data visualization</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Adobe Photoshop</li>
+      </ul>
+    </div>
+    <div class="skill-group lang">
+      <h3>Languages</h3>
+      <ul class="chips">
+        <li>English <small>· Native</small></li>
+        <li>Arabic <small>· Native</small></li>
+        <li>French <small>· Excellent</small></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <div class="section-divider"></div>
@@ -596,10 +694,10 @@
 
 <div class="section-divider"></div>
 
-<!-- ══ PROJECTS ══ -->
+<!-- ══ WORK & PUBLICATIONS ══ -->
 <section id="projects">
-  <div class="section-label">Projects</div>
-  <div class="section-title">Selected Work</div>
+  <div class="section-label">Research &amp; Projects</div>
+  <div class="section-title">Work &amp; Publications</div>
   <div class="project-card">
     <div class="project-img">
       <img src="All_Possible_Commutes_header_0.jpg" alt="Maps showing accessibility improvement due to micromobility in San Francisco Bay Area" onerror="this.style.display='none'"/>
@@ -618,6 +716,12 @@
         <div class="finding-label">Key Finding</div>
         <div class="finding-text">Micromobility is competitive with cars for commutes under 15 minutes — but at 30, 45, and 60-minute thresholds, matching car-level job access requires combining micromobility with robust public transportation. A city's transit quality is the decisive factor.</div>
       </div>
+      <figure class="project-figure">
+        <a href="numo_sf_Accessibility.png" target="_blank" rel="noopener" aria-label="Open the San Francisco accessibility maps at full resolution">
+          <img src="numo_sf_Accessibility.jpg" width="1400" height="811" loading="lazy" alt="Three maps of the San Francisco Bay Area: the probability of finding a shared micromobility vehicle, and the share of jobs that becomes reachable thanks to micromobility, with and without vehicle supply constraints"/>
+        </a>
+        <figcaption>San Francisco Bay Area: where a shared bike or scooter is likely to be available (left), and how many more jobs become reachable with micromobility, without (middle) and with (right) realistic vehicle supply. Click to open full size.</figcaption>
+      </figure>
       <div class="project-meta"><strong>Authors:</strong> Kalila A., Mahfouz H., Kelleny B., Melegy A.<br/><strong>Publisher:</strong> New Urban Mobility Alliance (NUMO) · 2023</div>
       <div class="card-divider"></div>
       <div class="project-links">
@@ -631,6 +735,34 @@
         </a>
       </div>
     </div>
+  </div>
+  <div class="pub-grid">
+    <article class="pub-card">
+      <div class="pub-year">2019 · World Bank</div>
+      <div class="tag-row">
+        <span class="tag tag-navy">Transit Planning</span>
+        <span class="tag tag-navy">Greater Cairo</span>
+      </div>
+      <div class="project-title">Multimodal Network Planning: Identifying a High-Capacity Bus Corridor and Park-and-Ride Facilities</div>
+      <div class="project-summary">A multimodal transport strategy for the Greater Cairo Region, prepared with Transport for Cairo and submitted to the World Bank, identifying where a high-capacity bus corridor and park-and-ride facilities would best serve the network.</div>
+      <div class="project-meta"><strong>Authors:</strong> Kalila A., Mahfouz H., Hegazy M.<br/><strong>Client:</strong> The World Bank · 2019</div>
+      <div class="project-links">
+        <a class="proj-btn proj-btn-primary" href="https://transportforcairo.com/wp-content/uploads/2020/04/WB_GCR_Multi-modal-Transport-Stragey_2019_en_v2.pdf" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Read the Report (PDF)</a>
+      </div>
+    </article>
+    <article class="pub-card">
+      <div class="pub-year">2018 · Transportation Research Record</div>
+      <div class="tag-row">
+        <span class="tag tag-navy">Big Data</span>
+        <span class="tag tag-burg">Peer-Reviewed</span>
+      </div>
+      <div class="project-title">Big Data Fusion to Estimate Urban Fuel Consumption: A Case Study of Riyadh</div>
+      <div class="project-summary">MIT research that fuses mobile phone call detail records with traffic data to estimate travel demand and fuel consumption across Riyadh, drawing on big data rather than traditional surveys.</div>
+      <div class="project-meta"><strong>Authors:</strong> Kalila A., Awwad Z., Di Clemente R., González M.<br/><strong>Journal:</strong> TRR Vol. 2672, Issue 24 · December 2018</div>
+      <div class="project-links">
+        <a class="proj-btn proj-btn-primary" href="https://journals.sagepub.com/doi/full/10.1177/0361198118798461" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Read the Paper</a>
+      </div>
+    </article>
   </div>
 </section>
 
