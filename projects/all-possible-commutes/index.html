@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>All Possible Commutes | Adham Kalila</title>
+<meta name="description" content="An interactive map of job access by car, public transportation, bicycle and shared micromobility in Cairo, Mexico City, Minneapolis-Saint Paul and the San Francisco Bay Area."/>
+<link rel="canonical" href="https://adhamkalila.com/projects/all-possible-commutes/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://adhamkalila.com/projects/all-possible-commutes/"/>
+<meta property="og:title" content="All Possible Commutes | Adham Kalila"/>
+<meta property="og:description" content="Explore how micromobility and realistic car travel times change job access in four cities."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<link rel="stylesheet" href="../project.css"/>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="../../#hero">Adham Kalila</a>
+  <ul class="nav-links">
+    <li><a href="../../#about">About</a></li>
+    <li><a href="../../#education">Education</a></li>
+    <li class="has-dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true">Projects</button>
+      <ul class="dd">
+        <li><a href="../../#projects">All projects</a></li>
+        <li><a href="./" aria-current="page">All Possible Commutes</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<main>
+  <h1>All Possible Commutes</h1>
+  <div class="subtitle">How Micromobility and Realistic Car Travel Times Impact Accessibility Analyses</div>
+  <div class="intro">
+    <p>Accessibility analyses help planners understand how changes in transportation and land use affect people's access to jobs and services. Many of them, though, rely on unrealistic assumptions about car travel and leave out newer modes like shared bikes and scooters. In this working paper for the New Urban Mobility alliance (NUMO), written with Transport for Cairo, we built an open-source, replicable method that accounts for micromobility and for more realistic car travel, including traffic congestion and parking time. We then tested it in four cities: Cairo, Mexico City, Minneapolis-Saint Paul and the San Francisco Bay Area.</p>
+  </div>
+  <div class="links">
+    <a class="btn" href="https://www.numo.global/resources/all-possible-commutes-accessibility-analysis-micromobility-paper" target="_blank" rel="noopener">Read the report</a>
+    <a class="btn" href="https://github.com/transportforcairo/wri-numo_access-analysis" target="_blank" rel="noopener">Code and data</a>
+  </div>
+
+  <div class="city-toggle" id="cities" role="group" aria-label="City"></div>
+
+  <div class="explorer">
+    <div class="panel">
+      <div>
+        <h3>Map layers</h3>
+        <p class="hint">Each hexagon is a zone, coloured by the share of the city's jobs reachable from it. Stack layers to compare modes, and hover over a zone to see every layer's value. Click a layer's name for details.</p>
+      </div>
+      <ul class="layers" id="layers"></ul>
+      <p class="hint" id="emptyHint" hidden>No layers yet.</p>
+      <div id="builder"></div>
+      <label class="check"><input type="checkbox" id="showArea"/> Outline the micromobility service area</label>
+      <p class="hint" id="mapStatus" aria-live="polite"></p>
+    </div>
+    <div id="map" role="region" aria-label="Map of job access by zone"></div>
+  </div>
+
+  <div class="city-text" id="cityText"></div>
+
+  <section class="conclusion">
+    <h2>What we found</h2>
+    <p>Micromobility was competitive with cars for commutes under 15 minutes. At 30, 45 and 60 minutes, only a combination of micromobility and robust public transportation matched job access by car. In other words, the quality of a city's public transportation largely decides how much micromobility can help. Micromobility did the most for shorter trips in cities with congested urban cores, and for longer trips in large metro areas with strong public transportation, where shared bikes and scooters act as a first- and last-mile link to transit.</p>
+    <p>Using real-world speeds instead of free-flow speeds significantly reduced job access by car, and adding parking, access and egress time reduced it further, especially for shorter trips. For cities, this means planners and operators can use the method to expand micromobility to the zones that would benefit most from better access to public transportation, invest in more frequent transit, and make streets safer for riders so that the most direct routes are usable. In San Francisco and Minneapolis-Saint Paul, micromobility also improved job access more for lower-income residents than for the average resident.</p>
+  </section>
+
+  <p class="cite">Mahfouz, H., Kalila, A., Kelleny, B. and Melegy, A. (2023). All Possible Commutes: How Micromobility and Realistic Car Travel Times Impact Accessibility Analyses. New Urban Mobility alliance. Licensed CC BY 4.0. Map data from the project's open repository.</p>
+</main>
+
+<footer>
+  <div>Adham Kalila · <a href="mailto:adhamkalila@gmail.com">adhamkalila@gmail.com</a></div>
+  <div style="margin-top:6px;opacity:0.6;">Built with care · adhamkalila.com</div>
+</footer>
+
+<script>
+window.PROJECT_MAP = {
+  valueLabel: 'Share of jobs reachable',
+  areaLabel: 'Micromobility available in or next to this zone',
+  legendNote: 'Stronger colour means more jobs are reachable. Where layers overlap, their colours mix.',
+  steps: { values: [15, 30, 45, 60], unit: 'min', ask: 'Within how many minutes?' },
+  defaults: [
+    { key: 'car_parking_acc_egr', step: 30 },
+    { key: 'docked_dockless_best', step: 30 }
+  ],
+  menu: { ask: 'How do people travel?', children: [
+    { label: 'Car', ask: 'Which parts of the trip count?', children: [
+      { label: 'Driving only', ask: 'Which road speeds?', children: [
+        { label: 'Real-world speeds', key: 'car', title: 'Car, driving only, real-world speeds' },
+        { label: 'Free-flow speeds', key: 'car_freeflow', title: 'Car, driving only, free-flow speeds' } ] },
+      { label: 'With parking', ask: 'Which road speeds?', children: [
+        { label: 'Real-world speeds', key: 'car_parking', title: 'Car with parking, real-world speeds' },
+        { label: 'Free-flow speeds', key: 'car_parking_freeflow', title: 'Car with parking, free-flow speeds' } ] },
+      { label: 'Door to door (parking, access and egress)', ask: 'Which road speeds?', children: [
+        { label: 'Real-world speeds', key: 'car_parking_acc_egr', title: 'Car door to door, real-world speeds' },
+        { label: 'Free-flow speeds', key: 'car_parking_acc_egr_freeflow', title: 'Car door to door, free-flow speeds' } ] } ] },
+    { label: 'Public transportation', ask: 'Combined with what?', children: [
+      { label: 'Nothing else', key: 'pt', title: 'Public transportation' },
+      { label: 'Own bicycle', key: 'pt_bicycle_c', title: 'Public transportation + own bicycle' },
+      { label: 'Own e-bike', key: 'pt_bicycle_e', title: 'Public transportation + own e-bike' },
+      { label: 'Shared docked bikes', key: 'docked_service', title: 'Public transportation + docked micromobility' },
+      { label: 'Shared dockless bikes and scooters', key: 'dockless_service', title: 'Public transportation + dockless micromobility' },
+      { label: 'Best shared option', key: 'docked_dockless_best', fallback: 'docked_service', title: 'Public transportation + best shared micromobility' } ] },
+    { label: 'Bicycle only', ask: 'Which bike?', children: [
+      { label: 'Bicycle', key: 'bicycle_c', title: 'Bicycle' },
+      { label: 'E-bike', key: 'bicycle_e', title: 'E-bike' } ] },
+    { label: 'Gain from micromobility', ask: 'Added to public transportation, which shared system?', children: [
+      { label: 'Docked', key: 'improve_docked_pt', gain: true, title: 'Extra jobs from docked micromobility' },
+      { label: 'Dockless', key: 'improve_dockless_pt', gain: true, title: 'Extra jobs from dockless micromobility' },
+      { label: 'Best of the two', key: 'improve_dock_dockless_pt', fallback: 'improve_docked_pt', gain: true, title: 'Extra jobs from the best shared micromobility' } ] }
+  ] },
+  cities: [
+    { id: 'cairo', name: 'Cairo', file: 'data/cairo.json',
+      text: '<p><strong>Cairo.</strong> With over 20 million people, the Greater Cairo Region is the most populous urban area in Africa. Microbuses carry the most passengers, and the city\'s first bike-share, Cairo Bike, opened downtown in 2022. Congestion changed the picture for cars the most here: before accounting for it, most zones in central Cairo could reach over 80 percent of jobs within 30 minutes by car, and with real-world speeds that dropped below 60 percent. At 15 and 30 minutes, bicycles were a real alternative to cars, and at higher thresholds micromobility improved access along the metro lines as a first- and last-mile link.</p>' },
+    { id: 'cdmx', name: 'Mexico City', file: 'data/cdmx.json',
+      text: '<p><strong>Mexico City.</strong> With over 9 million people, Mexico City is served by a 12-line metro, Metrobús, trolleybuses, cable cars and a large microbus fleet. Its docked bike-share, ECOBICI, has nearly 500 stations in and around the historic center and uses the same card as the metro. Congestion mattered less here than in Cairo, except for 15-minute trips. Micromobility improved access to jobs at every threshold, and as the travel time grew, the gains spread outward from the center as people used the bike-share for the last mile into downtown.</p>' },
+    { id: 'msp', name: 'Minneapolis-Saint Paul', file: 'data/msp.json',
+      rename: { 'real-world speeds': 'default road speeds', 'Real-world speeds': 'Default road speeds' },
+      text: '<p><strong>Minneapolis-Saint Paul.</strong> The Twin Cities have the typical structure of U.S. cities, with a historic core, suburbs, highways and light rail, and jobs spread across a ring of suburban counties. Shared bikes and scooters operate only in downtown Minneapolis. We could not get real-world road speeds here, so car layers use default speeds and the free-flow options are not available. Cars led at longer thresholds, but at 15 minutes many zones had better access by bicycle or shared micromobility than by car. Public transportation access was very low, so micromobility gains kept growing even at 60 minutes.</p>' },
+    { id: 'sf', name: 'San Francisco Bay Area', file: 'data/sf.json',
+      text: '<p><strong>San Francisco Bay Area.</strong> The study covers five counties connected by BART, home to more than 6 million people. Bay Wheels runs over 550 docked stations, and Spin and Bird run dockless e-scooters in San Francisco. Under free-flow speeds, 46 percent of zones could reach more than 80 percent of jobs within 30 minutes by car. With real-world congestion, not a single zone reached more than 60 percent. This was the only city where public transportation with micromobility competed with cars at 30, 45 and 60 minutes, with the biggest gains in San Francisco and along BART in the East Bay.</p>' }
+  ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../map-explorer.js"></script>
+<script src="../nav.js"></script>
+</body>
+</html>
