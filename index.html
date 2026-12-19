@@ -4,6 +4,18 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Adham Kalila</title>
+<meta name="description" content="Adham Kalila: transportation engineer, urban planner and product manager using mobility data to understand how people move through cities."/>
+<link rel="canonical" href="https://adhamkalila.com/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://adhamkalila.com/"/>
+<meta property="og:title" content="Adham Kalila | Transportation Engineer, Planner and Product Builder"/>
+<meta property="og:description" content="I use mobility data to understand how people move through cities, and build products that turn those insights into action."/>
+<meta property="og:image" content="https://adhamkalila.com/adham-facepic.jpg"/>
+<meta property="og:image:alt" content="Portrait of Adham Kalila"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Adham Kalila | Transportation Engineer, Planner and Product Builder"/>
+<meta name="twitter:description" content="I use mobility data to understand how people move through cities, and build products that turn those insights into action."/>
+<meta name="twitter:image" content="https://adhamkalila.com/adham-facepic.jpg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -149,7 +161,8 @@
   .map-tip.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
   .map-tip p:first-child { font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
   .map-tip p:last-child { font-size: 11px; color: #555; line-height: 1.55; }
-  .stop-dot { cursor: pointer; }
+  .stop-dot { cursor: pointer; outline: none; }
+  .stop-dot:focus-visible circle { stroke: #1246B5; stroke-width: 4; }
 
   /* ── SKILLS NARRATIVE ── */
   #skills p {
@@ -376,7 +389,7 @@
 
 <!-- ══ HERO ══ -->
 <section id="hero">
-  <img class="hero-photo" src="adham-facepic.jpg" alt="Adham Kalila" />
+  <img class="hero-photo" src="adham-facepic.jpg" alt="Adham Kalila" width="220" height="220" fetchpriority="high" />
   <div class="hero-text">
     <div class="hero-name">Adham Kalila</div>
     <div class="hero-descriptor">Transportation Engineer and Planner.<br/>Product Builder. Academic at heart.</div>
@@ -390,7 +403,7 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         Email
       </a>
-      <a class="hero-link hero-link-secondary" href="https://scholar.google.com/citations?user=XeimVYEAAAAJ&hl=end" target="_blank">
+      <a class="hero-link hero-link-secondary" href="https://scholar.google.com/citations?user=XeimVYEAAAAJ&amp;hl=en" target="_blank">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         Publications
       </a>
@@ -426,50 +439,50 @@
       <polyline points="90,470 90,390 170,310 200,280 270,210 340,210 420,130 490,130 560,60 590,60" fill="none" stroke="#FDDA0D" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
       <polyline points="90,470 90,390 170,310 200,280 270,210 340,210 420,130 490,130 560,60 590,60" fill="none" stroke="#B09000" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square" opacity="0.18"/>
       <!-- Stop 1: Cairo Origins -->
-      <g class="stop-dot" data-tip="tip1" onclick="handleStop(this)">
+      <g class="stop-dot" data-tip="tip1" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Cairo — Origins: show details" aria-controls="tip1">
         <circle cx="90" cy="470" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="106" y="466" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif">Cairo</text>
         <text x="106" y="480" font-size="10" fill="#555" font-family="Inter,sans-serif">Origins</text>
       </g>
       <!-- Stop 2: Montreal -->
-      <g class="stop-dot" data-tip="tip2" onclick="handleStop(this)">
+      <g class="stop-dot" data-tip="tip2" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Montreal — McGill Engineering: show details" aria-controls="tip2">
         <circle cx="90" cy="390" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="106" y="386" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif">Montreal</text>
         <text x="106" y="400" font-size="10" fill="#555" font-family="Inter,sans-serif">McGill Engineering</text>
       </g>
       <!-- Stop 3: Cairo TfC -->
-      <g class="stop-dot" data-tip="tip3" onclick="handleStop(this)">
+      <g class="stop-dot" data-tip="tip3" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Cairo — Transport for Cairo: show details" aria-controls="tip3">
         <circle cx="200" cy="280" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="216" y="276" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif">Cairo</text>
         <text x="216" y="290" font-size="10" fill="#555" font-family="Inter,sans-serif">Transport for Cairo</text>
       </g>
       <!-- Stop 4: Cambridge -->
-      <g class="stop-dot" data-tip="tip4" onclick="handleStop(this)">
+      <g class="stop-dot" data-tip="tip4" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Cambridge, MA — MIT Research: show details" aria-controls="tip4">
         <circle cx="340" cy="210" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="340" y="228" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif" text-anchor="middle">Cambridge, MA</text>
         <text x="340" y="242" font-size="10" fill="#555" font-family="Inter,sans-serif" text-anchor="middle">MIT Research</text>
       </g>
       <!-- Stop 5: San Francisco -->
-      <g class="stop-dot" data-tip="tip5" onclick="handleStop(this)">
+      <g class="stop-dot" data-tip="tip5" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="San Francisco — StreetLight Data: show details" aria-controls="tip5">
         <circle cx="490" cy="130" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="490" y="148" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif" text-anchor="middle">San Francisco</text>
         <text x="490" y="162" font-size="10" fill="#555" font-family="Inter,sans-serif" text-anchor="middle">StreetLight Data</text>
       </g>
       <!-- Stop 6: New York -->
-      <g class="stop-dot" data-tip="tip6" onclick="handleStop(this)">
+      <g class="stop-dot" data-tip="tip6" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="New York — StreetLight / Jacobs: show details" aria-controls="tip6">
         <circle cx="590" cy="60" r="11" fill="#FDDA0D" stroke="#6C001B" stroke-width="3"/>
         <text x="590" y="78" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif" text-anchor="middle">New York</text>
         <text x="590" y="92" font-size="10" fill="#555" font-family="Inter,sans-serif" text-anchor="middle">StreetLight / Jacobs</text>
       </g>
-      <text x="16" y="510" font-size="9" fill="#9A8878" font-family="Inter,sans-serif">Tap a stop to learn more</text>
+      <text x="16" y="510" font-size="9" fill="#9A8878" font-family="Inter,sans-serif">Tap or tab to a stop to learn more</text>
     </svg>
     <!-- Map tooltips -->
-    <div id="tip1" class="map-tip" style="bottom:52px;left:20px"><p>Cairo — Origins</p><p>Born and raised in Cairo — the city that shaped a lifelong fascination with how people move through dense, complex urban environments.</p></div>
-    <div id="tip2" class="map-tip" style="bottom:134px;left:20px"><p>Montreal — McGill Engineering</p><p>Completed a Bachelor of Civil Engineering at McGill with a 3.81 GPA, earning the Dean's Honor List and the Charles H. Ivey Foundation Scholarship.</p></div>
-    <div id="tip3" class="map-tip" style="bottom:228px;left:20px"><p>Cairo — Transport for Cairo</p><p>Co-founded Transport for Cairo, mapping informal transit networks and calculating accessibility for millions of residents using Python, QGIS, and crowd-sourced data.</p></div>
-    <div id="tip4" class="map-tip" style="top:258px;left:20px"><p>Cambridge, MA — MIT Research</p><p>Earned two Master's degrees at MIT in Transportation and Urban Planning, researching travel demand modeling from call records and the effects of new transit infrastructure.</p></div>
-    <div id="tip5" class="map-tip" style="top:148px;left:20px"><p>San Francisco — StreetLight Data</p><p>Joined StreetLight Data as Learning Services Product Manager, designing training programs and driving a 40% increase in monthly active users.</p></div>
-    <div id="tip6" class="map-tip" style="top:30px;right:16px"><p>New York — StreetLight / Jacobs</p><p>Currently Product Manager and Owner at StreetLight Data (Jacobs), leading a traffic safety analytics platform serving 3,000+ counties across the US.</p></div>
+    <div id="tip1" class="map-tip" role="tooltip" style="bottom:52px;left:20px"><p>Cairo — Origins</p><p>Born and raised in Cairo — the city that shaped a lifelong fascination with how people move through dense, complex urban environments.</p></div>
+    <div id="tip2" class="map-tip" role="tooltip" style="bottom:134px;left:20px"><p>Montreal — McGill Engineering</p><p>Completed a Bachelor of Civil Engineering at McGill with a 3.81 GPA, earning the Dean's Honor List and the Charles H. Ivey Foundation Scholarship.</p></div>
+    <div id="tip3" class="map-tip" role="tooltip" style="bottom:228px;left:20px"><p>Cairo — Transport for Cairo</p><p>Co-founded Transport for Cairo, mapping informal transit networks and calculating accessibility for millions of residents using Python, QGIS, and crowd-sourced data.</p></div>
+    <div id="tip4" class="map-tip" role="tooltip" style="top:258px;left:20px"><p>Cambridge, MA — MIT Research</p><p>Earned two Master's degrees at MIT in Transportation and Urban Planning, researching travel demand modeling from call records and the effects of new transit infrastructure.</p></div>
+    <div id="tip5" class="map-tip" role="tooltip" style="top:148px;left:20px"><p>San Francisco — StreetLight Data</p><p>Joined StreetLight Data as Learning Services Product Manager, designing training programs and driving a 40% increase in monthly active users.</p></div>
+    <div id="tip6" class="map-tip" role="tooltip" style="top:30px;right:16px"><p>New York — StreetLight / Jacobs</p><p>Currently Product Manager and Owner at StreetLight Data (Jacobs), leading a traffic safety analytics platform serving 3,000+ counties across the US.</p></div>
   </div>
 </section>
 
@@ -631,15 +644,29 @@
   var active = null;
   function handleStop(el) {
     var id = el.getAttribute('data-tip');
-    if (active === id) {
+    if (active) {
       document.getElementById(active).classList.remove('visible');
+      var prev = document.querySelector('.stop-dot[data-tip="' + active + '"]');
+      if (prev) prev.setAttribute('aria-expanded', 'false');
+    }
+    if (active === id) {
       active = null;
     } else {
-      if (active) document.getElementById(active).classList.remove('visible');
       active = id;
       document.getElementById(id).classList.add('visible');
+      el.setAttribute('aria-expanded', 'true');
     }
   }
+  document.querySelectorAll('.stop-dot').forEach(function (el) {
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleStop(el);
+      } else if (e.key === 'Escape' && active) {
+        handleStop(document.querySelector('.stop-dot[data-tip="' + active + '"]'));
+      }
+    });
+  });
 </script>
 
 </body>
