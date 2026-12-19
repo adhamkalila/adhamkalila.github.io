@@ -20,12 +20,11 @@
   map.on('focus', function () { map.scrollWheelZoom.enable(); });
   map.getContainer().addEventListener('mouseenter', function () { map.scrollWheelZoom.enable(); });
   map.getContainer().addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
-  map.createPane('labels');
-  map.getPane('labels').style.zIndex = 650;
-  map.getPane('labels').style.pointerEvents = 'none';
-  var attr = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', { attribution: attr, subdomains: 'abcd', maxZoom: 19 }).addTo(map);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', { pane: 'labels', subdomains: 'abcd', maxZoom: 19 }).addTo(map);
+  // OpenStreetMap streets, greyed out with CSS (see .leaflet-tile-pane in project.css) so data layers stand out.
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
   var renderer = L.canvas({ padding: 0.3 });
 
   var cache = {}, city = null, cityId = C.cities[0].id, layers = [], nextId = 1, areaLayer = null, hitLayer = null;

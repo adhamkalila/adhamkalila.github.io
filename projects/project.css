@@ -116,6 +116,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .tt-row { display: grid; grid-template-columns: 10px minmax(0,1fr) auto; gap: 6px; align-items: center; }
 .tt-row i { width: 10px; height: 10px; border-radius: 2px; }
 .leaflet-container { font-family: 'Inter', sans-serif; }
+.leaflet-tile-pane { filter: grayscale(1) brightness(1.08) contrast(0.85); }
 
 /* ── FOOTER (same as homepage) ── */
 footer { background: var(--text); color: #aaa; text-align: center; padding: 36px 48px; font-size: 12px; line-height: 1.8; }
