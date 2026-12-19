@@ -218,7 +218,7 @@
     padding-left: 14px; position: relative;
   }
   .award-list li::before {
-    content: '—'; position: absolute; left: 0;
+    content: '•'; position: absolute; left: 0;
     color: var(--burgundy); font-size: 11px;
   }
   .research-text { font-size: 12px; color: #444; line-height: 1.65; }
@@ -359,12 +359,12 @@
   /* ── MOBILE ── */
   @media (max-width: 640px) {
 
-    /* 1. Nav — tighten padding, shrink link gaps */
+    /* 1. Nav: tighten padding, shrink link gaps */
     nav { padding: 0 20px; }
     .nav-links { gap: 20px; }
     .nav-links a { font-size: 12px; }
 
-    /* 2. Hero — stack vertically, center-align */
+    /* 2. Hero: stack vertically, center-align */
     #hero {
       flex-direction: column;
       align-items: center;
@@ -381,20 +381,20 @@
     .hero-tagline { max-width: 100%; }
     .hero-links { justify-content: center; }
 
-    /* 3. Section padding — narrow sides */
+    /* 3. Section padding: narrow sides */
     section {
       padding: 64px 20px;
     }
     section:first-of-type { padding-top: 100px; }
     .section-divider { margin-left: 20px; margin-right: 20px; }
 
-    /* 4. Education cards — stack vertically */
+    /* 4. Education cards: stack vertically */
     .edu-cards {
       flex-direction: column;
     }
     .edu-card-header { min-height: unset; }
 
-    /* 5. Career map tooltips — pull out of absolute positioning,
+    /* 5. Career map tooltips: pull out of absolute positioning,
           show as a static panel below the map instead */
     #map-wrap { overflow: visible; }
     .map-tip {
@@ -410,10 +410,10 @@
       transform: none;
     }
 
-    /* 6. Section titles — scale down from 36px */
+    /* 6. Section titles: scale down from 36px */
     .section-title { font-size: 26px; margin-bottom: 28px; }
 
-    /* 7. Hero name — scale down from 48px */
+    /* 7. Hero name: scale down from 48px */
     .hero-name { font-size: 34px; }
   }
 </style>
@@ -436,7 +436,7 @@
   <div class="hero-text">
     <div class="hero-name">Adham Kalila</div>
     <div class="hero-descriptor">Transportation Engineer and Planner.<br/>Product Builder. Academic at heart.</div>
-    <div class="hero-tagline">I use mobility data to understand how people move through cities — and build products that turn those insights into action. From Cairo's informal transit networks to US traffic safety at scale, I work at the intersection of urban planning, data science, and product management.</div>
+    <div class="hero-tagline">I use mobility data to understand how people move through cities, and I build products that turn those insights into action. From Cairo's informal transit networks to US traffic safety at scale, I work where urban planning, data science, and product management meet.</div>
     <div class="hero-links">
       <a class="hero-link hero-link-primary" href="https://linkedin.com/in/adhamkalila" target="_blank">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
@@ -482,37 +482,37 @@
       <polyline points="90,470 90,390 170,310 200,280 270,210 340,210 420,130 490,130 560,60 590,60" fill="none" stroke="#FDDA0D" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
       <polyline points="90,470 90,390 170,310 200,280 270,210 340,210 420,130 490,130 560,60 590,60" fill="none" stroke="#B09000" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square" opacity="0.18"/>
       <!-- Stop 1: Cairo Origins -->
-      <g class="stop-dot" data-tip="tip1" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Cairo — Origins: show details" aria-controls="tip1">
+      <g class="stop-dot" data-tip="tip1" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Cairo: Origins: show details" aria-controls="tip1">
         <circle cx="90" cy="470" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="106" y="466" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif">Cairo</text>
         <text x="106" y="480" font-size="10" fill="#555" font-family="Inter,sans-serif">Origins</text>
       </g>
       <!-- Stop 2: Montreal -->
-      <g class="stop-dot" data-tip="tip2" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Montreal — McGill Engineering: show details" aria-controls="tip2">
+      <g class="stop-dot" data-tip="tip2" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Montreal: McGill Engineering: show details" aria-controls="tip2">
         <circle cx="90" cy="390" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="106" y="386" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif">Montreal</text>
         <text x="106" y="400" font-size="10" fill="#555" font-family="Inter,sans-serif">McGill Engineering</text>
       </g>
       <!-- Stop 3: Cairo TfC -->
-      <g class="stop-dot" data-tip="tip3" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Cairo — Transport for Cairo: show details" aria-controls="tip3">
+      <g class="stop-dot" data-tip="tip3" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Cairo: Transport for Cairo: show details" aria-controls="tip3">
         <circle cx="200" cy="280" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="216" y="276" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif">Cairo</text>
         <text x="216" y="290" font-size="10" fill="#555" font-family="Inter,sans-serif">Transport for Cairo</text>
       </g>
       <!-- Stop 4: Cambridge -->
-      <g class="stop-dot" data-tip="tip4" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Cambridge, MA — MIT Research: show details" aria-controls="tip4">
+      <g class="stop-dot" data-tip="tip4" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Cambridge, MA: MIT Research: show details" aria-controls="tip4">
         <circle cx="340" cy="210" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="340" y="228" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif" text-anchor="middle">Cambridge, MA</text>
         <text x="340" y="242" font-size="10" fill="#555" font-family="Inter,sans-serif" text-anchor="middle">MIT Research</text>
       </g>
       <!-- Stop 5: San Francisco -->
-      <g class="stop-dot" data-tip="tip5" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="San Francisco — StreetLight Data: show details" aria-controls="tip5">
+      <g class="stop-dot" data-tip="tip5" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="San Francisco: StreetLight Data: show details" aria-controls="tip5">
         <circle cx="490" cy="130" r="9" fill="#6C001B" stroke="#F5F0E8" stroke-width="3"/>
         <text x="490" y="148" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif" text-anchor="middle">San Francisco</text>
         <text x="490" y="162" font-size="10" fill="#555" font-family="Inter,sans-serif" text-anchor="middle">StreetLight Data</text>
       </g>
       <!-- Stop 6: New York -->
-      <g class="stop-dot" data-tip="tip6" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="New York — StreetLight / Jacobs: show details" aria-controls="tip6">
+      <g class="stop-dot" data-tip="tip6" onclick="handleStop(this)" tabindex="0" role="button" aria-expanded="false" aria-label="New York: StreetLight / Jacobs: show details" aria-controls="tip6">
         <circle cx="590" cy="60" r="11" fill="#FDDA0D" stroke="#6C001B" stroke-width="3"/>
         <text x="590" y="78" font-size="12" font-weight="600" fill="#1a1a1a" font-family="Inter,sans-serif" text-anchor="middle">New York</text>
         <text x="590" y="92" font-size="10" fill="#555" font-family="Inter,sans-serif" text-anchor="middle">StreetLight / Jacobs</text>
@@ -520,12 +520,12 @@
       <text x="16" y="510" font-size="9" fill="#9A8878" font-family="Inter,sans-serif">Tap or tab to a stop to learn more</text>
     </svg>
     <!-- Map tooltips -->
-    <div id="tip1" class="map-tip" role="tooltip" style="bottom:52px;left:20px"><p>Cairo — Origins</p><p>Born and raised in Cairo — the city that shaped a lifelong fascination with how people move through dense, complex urban environments.</p></div>
-    <div id="tip2" class="map-tip" role="tooltip" style="bottom:134px;left:20px"><p>Montreal — McGill Engineering</p><p>Completed a Bachelor of Civil Engineering at McGill with a 3.81 GPA, earning the Dean's Honor List and the Charles H. Ivey Foundation Scholarship.</p></div>
-    <div id="tip3" class="map-tip" role="tooltip" style="bottom:228px;left:20px"><p>Cairo — Transport for Cairo</p><p>Co-founded Transport for Cairo, mapping informal transit networks and calculating accessibility for millions of residents using Python, QGIS, and crowd-sourced data.</p></div>
-    <div id="tip4" class="map-tip" role="tooltip" style="top:258px;left:20px"><p>Cambridge, MA — MIT Research</p><p>Earned two Master's degrees at MIT in Transportation and Urban Planning, researching travel demand modeling from call records and the effects of new transit infrastructure.</p></div>
-    <div id="tip5" class="map-tip" role="tooltip" style="top:148px;left:20px"><p>San Francisco — StreetLight Data</p><p>Joined StreetLight Data as Learning Services Product Manager, designing training programs and driving a 40% increase in monthly active users.</p></div>
-    <div id="tip6" class="map-tip" role="tooltip" style="top:30px;right:16px"><p>New York — StreetLight / Jacobs</p><p>Currently Product Manager and Owner at StreetLight Data (Jacobs), leading a traffic safety analytics platform serving 3,000+ counties across the US.</p></div>
+    <div id="tip1" class="map-tip" role="tooltip" style="bottom:52px;left:20px"><p>Cairo: Origins</p><p>I grew up in Cairo, and the city shaped my fascination with how people move through dense, complex urban environments.</p></div>
+    <div id="tip2" class="map-tip" role="tooltip" style="bottom:134px;left:20px"><p>Montreal: McGill Engineering</p><p>I completed a Bachelor of Civil Engineering at McGill with a 3.81 GPA. I made the Dean's Honor List and received the Charles H. Ivey Foundation Scholarship.</p></div>
+    <div id="tip3" class="map-tip" role="tooltip" style="bottom:228px;left:20px"><p>Cairo: Transport for Cairo</p><p>I co-founded Transport for Cairo, where we mapped informal transit networks and calculated accessibility for millions of residents using Python, QGIS, and crowd-sourced data.</p></div>
+    <div id="tip4" class="map-tip" role="tooltip" style="top:258px;left:20px"><p>Cambridge, MA: MIT Research</p><p>I earned two Master's degrees at MIT, in Transportation and in Urban Planning. My research looked at travel demand modeling from call records and the effects of new transit infrastructure.</p></div>
+    <div id="tip5" class="map-tip" role="tooltip" style="top:148px;left:20px"><p>San Francisco: StreetLight Data</p><p>I joined StreetLight Data as Learning Services Product Manager. I designed training programs and drove a 40% increase in monthly active users.</p></div>
+    <div id="tip6" class="map-tip" role="tooltip" style="top:30px;right:16px"><p>New York: StreetLight / Jacobs</p><p>I'm now Product Manager and Owner at StreetLight Data (Jacobs), where I lead a traffic safety analytics platform used by 3,000+ counties across the US.</p></div>
   </div>
 </section>
 
@@ -710,11 +710,11 @@
         <span class="tag tag-burg">Published · NUMO 2023</span>
       </div>
       <div class="project-title">All Possible Commutes: How Micromobility and Realistic Car Travel Times Impact Accessibility Analysis</div>
-      <div class="project-summary">A city-scale comparative analysis of how micromobility and realistic car travel times reshape our understanding of who can reach jobs — and how transit quality determines whether a bike can compete with a car in Cairo, CDMX, Minneapolis, and San Francisco Bay Area.</div>
+      <div class="project-summary">A city-scale comparison of how micromobility and realistic car travel times change who can reach jobs. It also shows how transit quality decides whether a bike can compete with a car in Cairo, CDMX, Minneapolis, and the San Francisco Bay Area.</div>
       <div class="card-divider"></div>
       <div class="finding-box">
         <div class="finding-label">Key Finding</div>
-        <div class="finding-text">Micromobility is competitive with cars for commutes under 15 minutes — but at 30, 45, and 60-minute thresholds, matching car-level job access requires combining micromobility with robust public transportation. A city's transit quality is the decisive factor.</div>
+        <div class="finding-text">Micromobility is competitive with cars for commutes under 15 minutes. At 30, 45, and 60 minutes, matching car-level job access takes micromobility plus strong public transportation. Transit quality is the deciding factor.</div>
       </div>
       <figure class="project-figure">
         <a href="numo_sf_Accessibility.png" target="_blank" rel="noopener" aria-label="Open the San Francisco accessibility maps at full resolution">
