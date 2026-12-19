@@ -67,7 +67,7 @@
     return function (f) {
       var v = city.cells[f.properties.i].v[i];
       var t = v == null ? 0 : Math.min(1, v / top);
-      return { stroke: false, fillColor: l.color, fillOpacity: Math.pow(t, 0.85) * 0.85 * l.opacity };
+      return { stroke: false, fillColor: l.color, fillOpacity: Math.pow(t, 0.5) * 0.8 * l.opacity };
     };
   }
   function drawLayer(l) {
